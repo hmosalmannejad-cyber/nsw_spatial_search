@@ -18,12 +18,8 @@ from qgis.PyQt.QtWidgets import (
 
 from . import layer_loader, portal_client
 
-try:
-    _LEVEL_SUCCESS = Qgis.MessageLevel.Success
-    _LEVEL_WARNING = Qgis.MessageLevel.Warning
-except AttributeError:
-    _LEVEL_SUCCESS = Qgis.Success
-    _LEVEL_WARNING = Qgis.Warning
+_LEVEL_SUCCESS = Qgis.MessageLevel.Success
+_LEVEL_WARNING = Qgis.MessageLevel.Warning
 
 
 class SearchDockWidget(QDockWidget):

@@ -9,6 +9,7 @@ import urllib.parse
 import zipfile
 
 from qgis.core import (
+    Qgis,
     QgsCoordinateReferenceSystem,
     QgsCoordinateTransform,
     QgsMapBoxGlStyleConversionContext,
@@ -18,11 +19,19 @@ from qgis.core import (
     QgsRectangle,
     QgsVectorLayer,
     QgsVectorTileLayer,
+    QgsMessageLog,
 )
 from qgis.PyQt.QtGui import QImage
 from qgis.PyQt.QtWidgets import QInputDialog
 
 from . import portal_client
+
+_LOG_TAG = "Spatial Portal Search"
+
+
+def _log(message):
+    """Record a non-fatal problem in the QGIS Log Messages panel."""
+    QgsMessageLog.logMessage(message, _LOG_TAG, Qgis.MessageLevel.Info)
 
 VECTOR_TYPES = {"Feature Service", "Feature Layer", "Table"}
 RASTER_TYPES = {"Map Service", "Image Service"}
@@ -153,8 +162,8 @@ def _fix_missing_extent(layer, service_url):
             transform = QgsCoordinateTransform(source_crs, layer.crs(), QgsProject.instance())
             rect = transform.transformBoundingBox(rect)
         layer.setExtent(rect)
-    except Exception:
-        pass
+    except Exception as exc:
+        _log(f"Couldn't set the extent of '{layer.name()}' from the service metadata: {exc}")
 
 
 def _apply_catalog_extent(layer, catalog_extent):
@@ -168,8 +177,8 @@ def _apply_catalog_extent(layer, catalog_extent):
             transform = QgsCoordinateTransform(source_crs, layer.crs(), QgsProject.instance())
             rect = transform.transformBoundingBox(rect)
         layer.setExtent(rect)
-    except Exception:
-        pass
+    except Exception as exc:
+        _log(f"Couldn't set the extent of '{layer.name()}' from the catalog: {exc}")
 
 
 def _add_arcgis_raster(service_url, title):
@@ -196,8 +205,8 @@ def _build_style_context(style_json, style_url):
         image = QImage()
         image.loadFromData(image_raw)
         context.setSprites(image, definitions_raw.decode("utf-8"))
-    except Exception:
-        pass
+    except Exception as exc:
+        _log(f"Couldn't load map icons (sprites) for the vector tile style: {exc}")
     return context
 
 
@@ -222,8 +231,8 @@ def _add_vector_tile(service_url, title, catalog_extent=None):
         if labeling:
             layer.setLabeling(labeling)
             layer.setLabelsEnabled(True)
-    except Exception:
-        pass
+    except Exception as exc:
+        _log(f"Couldn't apply the published style to '{title}'; using the default style: {exc}")
 
     # Vector tile services report their extent as the full tile-pyramid bounds
     # (effectively the whole world) rather than where their data actually is,

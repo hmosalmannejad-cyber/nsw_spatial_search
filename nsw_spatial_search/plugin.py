@@ -16,10 +16,7 @@ from .search_dock import SearchDockWidget
 
 _ICON_PATH = os.path.join(os.path.dirname(__file__), "resources", "icon.png")
 
-try:
-    _RIGHT_DOCK_AREA = Qt.DockWidgetArea.RightDockWidgetArea
-except AttributeError:
-    _RIGHT_DOCK_AREA = Qt.RightDockWidgetArea
+_RIGHT_DOCK_AREA = Qt.DockWidgetArea.RightDockWidgetArea
 
 
 class SpatialPortalSearchPlugin:
