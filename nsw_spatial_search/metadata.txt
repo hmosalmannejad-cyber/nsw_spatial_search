@@ -1,0 +1,25 @@
+[general]
+name=Spatial Portal Search
+qgisMinimumVersion=3.22
+qgisMaximumVersion=4.99
+description=Search Esri ArcGIS portals (NSW Spatial Services, ArcGIS Online and others) or paste a service URL, and add the result to QGIS as a layer.
+version=1.0.0
+author=Hamid M.
+email=hmosalmannejad@gmail.com
+
+about=Adds a dock panel with two tabs. "Search Portal" runs a keyword search against an Esri ArcGIS Portal catalog (default: NSW Spatial Services at portal.spatial.nsw.gov.au; ArcGIS Online and custom portals also work), with an optional format filter, and adds the selected result to the map: Feature Services as vector layers, Map/Image Services as raster layers, Vector Tile Services with their published style, WMS/WFS with a sub-layer picker, Web Maps and Web Mapping Applications resolved to their layers, and GeoJSON, KML, CSV, Shapefile and File Geodatabase items. "Add by URL" adds any ArcGIS REST, WMS, WFS, GeoJSON or KML URL directly. Only public content is searched; no login is needed. All requests go through the QGIS network stack, so QGIS proxy settings apply. No extra Python packages are required.
+
+repository=https://github.com/hmosalmannejad-cyber/nsw_spatial_search
+tracker=https://github.com/hmosalmannejad-cyber/nsw_spatial_search/issues
+homepage=https://github.com/hmosalmannejad-cyber/nsw_spatial_search
+
+changelog=1.0.0 - First public release on the QGIS plugin repository. Licence changed to GPL-2.0-or-later. Added repository, tracker and homepage links.
+    0.1.0 - Initial version: portal keyword search with format filter, Add by URL tab, support for Feature, Map, Image and Vector Tile services, WMS, WFS, Web Maps, Web Mapping Applications, GeoJSON, KML, CSV, Shapefile and File Geodatabase.
+
+tags=arcgis,esri,portal,catalog,search,wms,wfs,vector tiles,feature service,nsw,australia,open data,web
+category=Web
+icon=resources/icon.png
+experimental=False
+deprecated=False
+server=False
+hasProcessingProvider=no
